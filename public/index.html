@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibSpace | Modern Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Auth Container -->
+    <div id="auth-container" class="container">
+        <div class="auth-card glass">
+            <div class="auth-header">
+                <h1>Lib<span>Space</span></h1>
+                <p id="auth-subtitle">Login to access your library</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn primary-btn">Login <i class="fas fa-sign-in-alt"></i></button>
+                <p class="toggle-text">Don't have an account? <a href="#" id="show-register">Register Now</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="register-name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="register-email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="register-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn primary-btn">Create Account <i class="fas fa-user-plus"></i></button>
+                <p class="toggle-text">Already have an account? <a href="#" id="show-login">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div id="dashboard-container" class="container hidden">
+        <nav class="glass">
+            <div class="nav-brand">Lib<span>Space</span></div>
+            <div class="nav-user">
+                <span id="user-display-name">Welcome, User</span>
+                <button id="logout-btn" class="btn secondary-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h2>Your Digital Collection</h2>
+                <p>Manage your books with ease and security.</p>
+            </div>
+            <button id="open-add-modal" class="btn primary-btn"><i class="fas fa-plus"></i> Add New Book</button>
+        </header>
+
+        <div id="books-grid" class="books-grid">
+            <!-- Books will be loaded here -->
+            <div class="loader-container">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="book-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Book</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+                <div class="input-group">
+                    <i class="fas fa-book"></i>
+                    <input type="text" id="book-title" placeholder="Book Title" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-user-edit"></i>
+                    <input type="text" id="book-author" placeholder="Author Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-link"></i>
+                    <input type="url" id="book-url" placeholder="Cover Image URL" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn secondary-btn close-modal">Cancel</button>
+                    <button type="submit" class="btn primary-btn" id="save-book-btn">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
